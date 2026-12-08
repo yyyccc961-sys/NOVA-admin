@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>NOVA PRIME | لوحة الإدارة</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <div class="brand-mark">N</div><div class="eyebrow">NOVA PRIME / CONTROL</div>
+    <h1>لوحة الإدارة</h1><p>سجّل الدخول باستخدام رمز الإدارة.</p>
+    <label for="pin">الرمز السري</label><input id="pin" name="pin" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">دخول آمن <span>←</span></button>
+    <p id="loginStatus" class="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark small">N</span><span>NOVA <b>PRIME</b></span></a>
+    <div class="side-label">القائمة الرئيسية</div>
+    <button class="nav active" data-page="overview">◈ <span>نظرة عامة</span></button>
+    <button class="nav" data-page="services">✦ <span>الخدمات</span></button>
+    <button class="nav" data-page="projects">▣ <span>المشاريع</span></button>
+    <button class="nav" data-page="testimonials">❝ <span>آراء العملاء</span></button>
+    <button class="nav" data-page="team_members">♙ <span>فريق العمل</span></button>
+    <button class="nav" data-page="statistics">▤ <span>الإحصائيات</span></button>
+    <button class="nav" data-page="contact_messages">✉ <span>رسائل التواصل</span></button>
+    <button class="nav" data-page="site_settings">⚙ <span>إعدادات الموقع</span></button>
+    <div class="sidebar-bottom"><span class="online-dot"></span> متصل بقاعدة البيانات<button id="logoutBtn" class="logout">تسجيل الخروج ↗</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">NOVA PRIME / ADMIN</div><h1 id="pageTitle">نظرة عامة</h1></div><button id="refreshBtn" class="ghost">↻ تحديث البيانات</button></header>
+    <div id="alert" class="alert" hidden></div>
+    <section id="overviewPage" class="page">
+      <div class="welcome"><div><span class="eyebrow">CONTROL CENTER</span><h2>أهلاً بك في لوحة NOVA PRIME</h2><p>من هنا تقدر تدير محتوى الموقع التعريفي.</p></div><div class="welcome-mark">N</div></div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="panel"><div class="panel-head"><div><h3>إدارة المحتوى</h3><p>اختار القسم حتى تعرض السجلات وتضيف أو تعدّل.</p></div></div><div class="quick-grid" id="quickGrid"></div></div>
+      <div class="notice"><b>ملاحظة:</b> عمليات التعديل تعتمد على صلاحيات RLS الموجودة في مشروع Supabase. لا تضع مفتاح Service Role داخل هذه الملفات.</div>
+    </section>
+    <section id="dataPage" class="page" hidden>
+      <div class="panel">
+        <div class="panel-head"><div><h3 id="tableHeading">السجلات</h3><p id="tableHint">إدارة محتوى الموقع</p></div><div class="toolbar"><input id="searchInput" placeholder="بحث..." aria-label="بحث"><button id="addBtn" class="primary">＋ إضافة سجل</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>المعرّف</th><th>معاينة البيانات</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead><tbody id="recordsBody"><tr><td colspan="4">جارٍ التحميل...</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <footer>© NOVA PRIME — لوحة إدارة المحتوى</footer>
+  </main>
+</div>
+
+<div id="editorModal" class="modal" hidden>
+ <div class="modal-card"><div class="modal-head"><div><span class="eyebrow">RECORD EDITOR</span><h2 id="modalTitle">إضافة سجل</h2></div><button id="closeModal" class="icon-btn" aria-label="إغلاق">×</button></div>
+ <p class="modal-help">اكتب بيانات السجل بصيغة JSON صحيحة. الحقول المطلوبة تعتمد على تصميم جدولك في Supabase.</p>
+ <textarea id="jsonEditor" spellcheck="false" dir="ltr"></textarea>
+ <div class="modal-actions"><button id="saveRecord" class="primary">حفظ التغييرات</button><button id="cancelModal" class="ghost">إلغاء</button></div>
+ <p id="editorStatus" class="status" aria-live="polite"></p></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script><script src="assets/admin.js"></script>
+</body></html>
